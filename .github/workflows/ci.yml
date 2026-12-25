@@ -15,7 +15,19 @@ jobs:
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
+            - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
 
+      - name: Install backend dependencies
+        working-directory: ./backend
+        run: npm ci
+
+      - name: Run backend tests
+        working-directory: ./backend
+        run: npm test
+        
       - name: Build backend Docker image
         run: docker build -t trackline-backend:ci ./backend
 
