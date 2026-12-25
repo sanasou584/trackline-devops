@@ -1,0 +1,22 @@
+# Variables d'environnement
+.env
+.env.*
+!.env.example
+!.env.*.example
+# Dependances
+node_modules/
+
+# Build
+dist/
+build/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Fichiers systeme
+.DS_Store
+Thumbs.db
