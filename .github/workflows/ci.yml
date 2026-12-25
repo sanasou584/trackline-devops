@@ -1,0 +1,23 @@
+name: Trackline CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Build backend Docker image
+        run: docker build -t trackline-backend:ci ./backend
+
+      - name: Build frontend Docker image
+        run: docker build --build-arg VITE_API_URL=/api -t trackline-frontend:ci ./frontend
