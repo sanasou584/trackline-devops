@@ -8,19 +8,28 @@ const projectRoutes = require("./routes/projectRoutes");
 const taskRoutes = require("./routes/taskRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const errorHandler = require("./middleware/errorHandler");
+const { generalLimiter } = require("./middleware/rateLimiter");
 
 const app = express();
+// Configuration du reverse proxy de confiance
+if (process.env.TRUSTED_PROXY_IP) {
+  app.set("trust proxy", process.env.TRUSTED_PROXY_IP);
+}
 
-const allowedOrigins = (process.env.CORS_ORIGIN || "*")
+// Configuration securisee de CORS
+const allowedOrigins = (process.env.CORS_ORIGIN || "")
   .split(",")
-  .map((origin) => origin.trim());
+  .map((origin) => origin.trim())
+  .filter((origin) => origin && origin !== "*");
 
 app.use(
   cors({
-    origin: allowedOrigins.includes("*") ? true : allowedOrigins,
+    origin: allowedOrigins.length > 0 ? allowedOrigins : false,
     credentials: true,
   })
 );
+// Protection générale contre les requêtes excessives
+app.use(generalLimiter);
 app.use(express.json());
 app.use(morgan(process.env.NODE_ENV === "production" ? "combined" : "dev"));
 

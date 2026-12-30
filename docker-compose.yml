@@ -41,8 +41,20 @@ services:
     depends_on:
       trackline-backend:
         condition: service_healthy
+    networks:
+      default:
+        ipv4_address: 172.19.0.4
 
 volumes:
   pgdata:
     external: true
     name: trackline-pgdata
+
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.19.0.0/16
+          gateway: 172.19.0.1
+          ip_range: 172.19.1.0/24
